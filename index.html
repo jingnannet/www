@@ -1,17 +1,38 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>荆南杞梓 · 中国古典文献语料库</title><link rel="stylesheet" href="assets/ink.css"><script>(function(){var t=localStorage.getItem('jnnz-theme')||'light';document.documentElement.setAttribute('data-theme',t)})();
-function toggleTheme(){var c=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',c);localStorage.setItem('jnnz-theme',c);document.querySelectorAll('.theme-btn').forEach(function(b){b.textContent=c==='dark'?'☀':'☾'});shufflePics()}
-var LIGHT=['gongbi-flower-bird.png','gongbi-lotus.png','gongbi-bamboo.png','gongbi-light.png','Song_Nian.jpg','Yun_Album.jpg','Spring_Pines.jpg','Waterfall.jpg'];
-var DARK=['gold-landscape.png','gold-plum.png','ink-dark.png','Woodcutters.jpg','Bamboo_Landscape.jpg'];
-function shufflePics(){var dark=document.documentElement.getAttribute('data-theme')==='dark';var pool=dark?DARK:LIGHT;
-document.querySelectorAll('.theme .pic').forEach(function(el){var pick=pool[Math.floor(Math.random()*pool.length)];el.style.backgroundImage="url('assets/paintings/"+pick+"')"})}
-window.addEventListener('DOMContentLoaded',shufflePics);</script></head><body>
+function toggleTheme(){var c=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',c);localStorage.setItem('jnnz-theme',c);document.querySelectorAll('.theme-btn').forEach(function(b){b.textContent=c==='dark'?'☀':'☾'});shuffleAll()}
+function toggleMenu(){var m=document.getElementById('menu');m.classList.toggle('open')}
+var LIGHT_BG=['assets/backgrounds/light_landscape1.jpg','assets/backgrounds/light_landscape2.jpg','assets/backgrounds/light_autumn.jpg','assets/backgrounds/light_flowers1.jpg','assets/backgrounds/light_flowers2.jpg','assets/backgrounds/light_qianli.jpg','assets/backgrounds/light_bird.jpg','assets/backgrounds/light_bird2.jpg','assets/backgrounds/light_wang.jpg'];
+var DARK_BG=['assets/backgrounds/dark_xiao1.jpg','assets/backgrounds/dark_xiao2.jpg','assets/backgrounds/dark_xiao3.jpg','assets/backgrounds/dark_xiao4.jpg','assets/backgrounds/dark_xiao5.jpg','assets/backgrounds/dark_fan1.jpg','assets/backgrounds/dark_fan2.jpg','assets/backgrounds/dark_landscape.jpg'];
+var LIGHT_HERO=['assets/backgrounds/light_qianli.jpg','assets/backgrounds/light_autumn.jpg','assets/backgrounds/light_landscape2.jpg','assets/backgrounds/light_flowers1.jpg','assets/backgrounds/light_bird.jpg','assets/paintings/gongbi-light.png'];
+var DARK_HERO=['assets/paintings/gold-landscape.png','assets/backgrounds/dark_xiao1.jpg','assets/backgrounds/dark_fan1.jpg','assets/backgrounds/dark_landscape.jpg','assets/paintings/ink-dark.png'];
+var LIGHT_PIC=['gongbi-flower-bird.png','gongbi-lotus.png','gongbi-bamboo.png','gongbi-light.png','Song_Nian.jpg','Yun_Album.jpg','Spring_Pines.jpg','Waterfall.jpg'];
+var DARK_PIC=['gold-landscape.png','gold-plum.png','ink-dark.png','Woodcutters.jpg','Bamboo_Landscape.jpg'];
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+var brightCache={};
+function lumOf(src,cb){if(brightCache[src]!==undefined){cb(brightCache[src]);return}
+var im=new Image();im.onload=function(){try{var c=document.createElement('canvas');c.width=24;c.height=24;var x=c.getContext('2d');x.drawImage(im,0,0,24,24);var d=x.getImageData(0,0,24,24).data;var s=0;for(var i=0;i<d.length;i+=4){s+=(d[i]*299+d[i+1]*587+d[i+2]*114)/1000}brightCache[src]=s/(d.length/4)/255;cb(brightCache[src])}catch(e){cb(0.5)}};im.onerror=function(){cb(0.5)};im.src=src}
+function applyVeil(src,dark){lumOf(src,function(l){var veil=document.getElementById('hero-veil');var body=document.body;
+if(dark){var a=Math.min(.90,Math.max(.55,.45+l*.55));veil.style.background='linear-gradient(to bottom,rgba(10,11,13,'+a+'),rgba(10,11,13,'+(a-.28)+') 45%,rgba(10,11,13,'+Math.min(.95,a+.12)+'))';
+body.style.setProperty('--veil','rgba(10,11,13,'+Math.min(.93,Math.max(.72,.55+l*.45))+')')}
+else{var a=Math.min(.80,Math.max(.42,.28+(1-l)*.55));veil.style.background='linear-gradient(to bottom,rgba(248,244,234,'+a+'),rgba(248,244,234,'+(a-.22)+') 45%,rgba(248,244,234,'+Math.min(.88,a+.14)+'))';
+body.style.setProperty('--veil','rgba(248,244,234,'+Math.min(.88,Math.max(.66,.5+(1-l)*.42))+')')}})}
+function shuffleAll(){var dark=document.documentElement.getAttribute('data-theme')==='dark';
+var page=pick(dark?DARK_BG:LIGHT_BG);body.style.setProperty('--page-bg',"url('"+page+"')");
+var hero=pick(dark?DARK_HERO:LIGHT_HERO);document.querySelector('.hero').style.backgroundImage="url('"+hero+"')";applyVeil(hero,dark);
+document.querySelectorAll('.theme .pic').forEach(function(el){el.style.backgroundImage="url('assets/paintings/"+pick(dark?DARK_PIC:LIGHT_PIC)+"')"})}
+window.addEventListener('DOMContentLoaded',shuffleAll);</script></head><body>
 <div class="topbar">
 <a class="brand" href="#top"><span class="stamp">荆</span>荆南杞梓<small>古典文献语料库</small></a>
 <nav class="topnav"><a href="https://shi.jingnan.net">诗</a><a href="https://ci.jingnan.net">词</a><a href="https://qu.jingnan.net">曲</a><a href="https://xiaoshuo.jingnan.net">小说</a><a href="https://shishu.jingnan.net">史书</a><a href="https://jingshu.jingnan.net">经书</a><a href="https://guwen.jingnan.net">古文</a><a href="https://zibu.jingnan.net">诸子</a><a href="https://guwenzi.jingnan.net">古文字</a><a href="https://gelv.jingnan.net">格律</a><a href="https://shangxi.jingnan.net">赏析</a><a href="https://chengyu.jingnan.net">成语</a></nav>
-<div class="topact mobile-theme"><button class="iconbtn theme-btn" onclick="toggleTheme()" title="明暗切换">☾</button></div>
+<div class="topact">
+<button class="iconbtn menu-btn" onclick="toggleMenu()" title="主题菜单">☰</button>
+<button class="iconbtn theme-btn" onclick="toggleTheme()" title="明暗切换">☾</button>
 </div>
+</div>
+<div class="menu-panel" id="menu"><a href="https://shi.jingnan.net">诗</a><a href="https://ci.jingnan.net">词</a><a href="https://qu.jingnan.net">曲</a><a href="https://xiaoshuo.jingnan.net">小说</a><a href="https://shishu.jingnan.net">史书</a><a href="https://jingshu.jingnan.net">经书</a><a href="https://guwen.jingnan.net">古文</a><a href="https://zibu.jingnan.net">诸子</a><a href="https://guwenzi.jingnan.net">古文字</a><a href="https://gelv.jingnan.net">格律</a><a href="https://shangxi.jingnan.net">赏析</a><a href="https://chengyu.jingnan.net">成语</a></div>
 <section class="hero" id="top">
+<div id="hero-veil"></div>
 <div class="seal-mark">杞梓<br>荆南</div>
 <h1>荆南杞梓</h1><div class="sub">中国古典文献二次整理语料库</div>
 <div class="verse">汇十方典籍，理千年文章<br>搜诗词曲赋，览经史子集</div>
