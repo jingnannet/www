@@ -1,1 +1,5 @@
-IyDojYbljZfmnZ7mopMgwrcg5Li756uZCgrkuK3lm73lj6TlhbjmlofnjK7kuozmrKHmlbTnkIbor63mlpnlupPmgLvpl6jmiLfvvJo8aHR0cHM6Ly9qaW5nbmFuLm5ldD4KCuacrOS7k+aYr+S4u+ermemdmeaAgeermeeCue+8jOmTvuaOpeWIsCAxMiDkuKrkuLvpopjliIbnq5njgIIK
+# 荆南杞梓 · 主站
+
+中国古典文献二次整理语料库总门户：<https://jingnan.net>
+
+本仓是主站静态站点，链接到 12 个主题分站。
