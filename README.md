@@ -1,5 +1,1 @@
-# 荆南杞梓 · 主站
-
-https://jingnan.net
-
-国画风：明暗两套真实古画背景随机载入。
+IyDojYbljZfmnZ7mopMgwrcg5Li756uZCgrkuK3lm73lj6TlhbjmlofnjK7kuozmrKHmlbTnkIbor63mlpnlupPmgLvpl6jmiLfvvJo8aHR0cHM6Ly9qaW5nbmFuLm5ldD4KCuacrOS7k+aYr+S4u+ermemdmeaAgeermeeCue+8jOmTvuaOpeWIsCAxMiDkuKrkuLvpopjliIbnq5njgIIK
